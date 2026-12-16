@@ -7,7 +7,7 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 set(APP_SOURCES
     src/main.cpp
-    src/helper.cpp
+    src/Device.cpp
 )
 
 add_executable(lynx ${APP_SOURCES})
