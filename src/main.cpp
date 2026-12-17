@@ -1,11 +1,18 @@
 #include "Device.hpp"
 
+void inspect_device(const Device* device) {
+    if (device == nullptr) {
+        std::cout << "No device assigned \n";
+        return;
+    };
+
+    device->print_info();
+}
+
 int main() {
     Device tun0("tun0");
-    Device tun1("tun1");
 
-    tun0.print_info();
-    tun1.print_info();
-
+    inspect_device(Device *tun0);
+    
     return 0;
 };

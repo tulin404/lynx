@@ -9,5 +9,5 @@ private:
 public:
     Device(std::string device_name);
 
-    void print_info();
+    void print_info() const;
 };
