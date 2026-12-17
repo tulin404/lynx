@@ -5,16 +5,14 @@
 
 #include "DeviceState.hpp"
 
-using namespace std;
-
 namespace lynx::device {
     class Device {
     private:
-        string name;
+        std::string name;
         DeviceState state;
 
     public:
-        Device(string_view device_name);
+        Device(std::string_view device_name);
 
         void print_info() const;
 

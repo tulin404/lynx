@@ -1,21 +1,19 @@
 #include <iostream>
 
-#include "Device.hpp"
-
-using namespace std;
+#include <lynx/device/Device.hpp>
 
 void inspect_device(const lynx::device::Device* device) {
     if (device == nullptr) {
-        cout << "No device assigned \n";
+        std::cout << "No device assigned \n";
         return;
     }
 
     device->print_info();
 
     if (device->is_connected()) {
-        cout << "Device connected\n";
+        std::cout << "Device connected\n";
     } else {
-        cout << "Device disconnected\n";
+        std::cout << "Device disconnected\n";
     }
 }
 
@@ -25,4 +23,4 @@ int main() {
     inspect_device(&tun0);
 
     return 0;
-};
+}

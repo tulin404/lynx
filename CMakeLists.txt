@@ -7,8 +7,10 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 set(APP_SOURCES
     src/main.cpp
-    src/Device.cpp
-    src/DeviceState.cpp
+    src/device/Device.cpp
+    src/device/DeviceState.cpp
 )
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 add_executable(lynx ${APP_SOURCES})
+target_include_directories(lynx PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/include)

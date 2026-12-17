@@ -1,11 +1,9 @@
 #include <string_view>
 
-#include "DeviceState.hpp"
-
-using namespace std;
+#include <lynx/device/DeviceState.hpp>
 
 namespace lynx::device {
-    string_view to_string(DeviceState state) {
+    std::string_view to_string(DeviceState state) {
         switch (state) {
             case DeviceState::Connected:
                 return "Connected";

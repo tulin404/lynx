@@ -2,8 +2,6 @@
 
 #include <string_view>
 
-using namespace std;
-
 namespace lynx::device {
     enum class DeviceState {
         Disconnected,
@@ -11,5 +9,5 @@ namespace lynx::device {
         Connected
     };
 
-    string_view to_string(DeviceState state);
+    std::string_view to_string(DeviceState state);
 }
