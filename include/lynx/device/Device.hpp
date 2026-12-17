@@ -3,9 +3,9 @@
 #include <string>
 #include <string_view>
 
-#include "DeviceState.hpp"
-
 namespace lynx::device {
+    enum class DeviceState;
+
     class Device {
     private:
         std::string name;
