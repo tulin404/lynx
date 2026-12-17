@@ -1,9 +1,8 @@
 #include "Device.hpp"
 #include "DeviceState.hpp"
 #include <iostream>
-#include <string>
 
-Device::Device(std::string device_name)
+Device::Device(std::string_view device_name)
     : name(device_name),
       state(DeviceState::Disconnected) {}
 
@@ -18,4 +17,8 @@ void Device::set_state(DeviceState new_state) {
 
 DeviceState Device::get_state() const {
     return state;
+}
+
+bool Device::is_connected() const {
+    return state == DeviceState::Connected;
 }
