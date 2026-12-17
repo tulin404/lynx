@@ -1,24 +1,29 @@
-#include "Device.hpp"
-#include "DeviceState.hpp"
 #include <iostream>
 
-Device::Device(std::string_view device_name)
-    : name(device_name),
-      state(DeviceState::Disconnected) {}
+#include "Device.hpp"
+#include "DeviceState.hpp"
 
-void Device::print_info() const {
-    std::cout << "Device: " << name << "\n";
-    std::cout << "Device state: " << state << "\n";
-}
+using namespace std;
 
-void Device::set_state(DeviceState new_state) {
-    state = new_state;
-}
+namespace lynx::device {
+    Device::Device(string_view device_name)
+        : name(device_name),
+          state(DeviceState::Disconnected) {}
 
-DeviceState Device::get_state() const {
-    return state;
-}
+    void Device::print_info() const {
+        cout << "Device: " << name << "\n";
+        cout << "Device state: " << to_string(state) << "\n";
+    }
 
-bool Device::is_connected() const {
-    return state == DeviceState::Connected;
+    void Device::set_state(DeviceState new_state) {
+        state = new_state;
+    }
+
+    DeviceState Device::get_state() const {
+        return state;
+    }
+
+    bool Device::is_connected() const {
+        return state == DeviceState::Connected;
+    }
 }

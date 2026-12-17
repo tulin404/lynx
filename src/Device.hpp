@@ -1,20 +1,25 @@
 #pragma once
 
-#include "DeviceState.hpp"
 #include <string>
 #include <string_view>
 
-class Device {
-private:
-    std::string name;
-    DeviceState state;
-    
-public:
-    Device(std::string_view device_name);
+#include "DeviceState.hpp"
 
-    void print_info() const;
+using namespace std;
 
-    void set_state(DeviceState new_state);
-    DeviceState get_state() const;
-    bool is_connected() const;
-};
+namespace lynx::device {
+    class Device {
+    private:
+        string name;
+        DeviceState state;
+
+    public:
+        Device(string_view device_name);
+
+        void print_info() const;
+
+        void set_state(DeviceState new_state);
+        DeviceState get_state() const;
+        bool is_connected() const;
+    };
+}
