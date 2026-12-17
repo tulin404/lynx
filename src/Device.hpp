@@ -17,5 +17,4 @@ public:
     void set_state(DeviceState new_state);
     DeviceState get_state() const;
     bool is_connected() const;
-    std::string to_string(DeviceState state);
 };
