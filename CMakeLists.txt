@@ -9,6 +9,7 @@ set(APP_SOURCES
     src/main.cpp
     src/device/Device.cpp
     src/device/DeviceState.cpp
+    src/network/TunDevice.cpp
 )
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
