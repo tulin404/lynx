@@ -10,6 +10,12 @@ namespace lynx::network {
         int fd = -1;
     public:
         explicit TunDevice(std::string_view device_name);
+        // Copy constructor delete (TunDevice tun1 = tun0)
+        TunDevice(const TunDevice& other) = delete;
+        // Copy assignment delete (tun0 = tun1)
+        TunDevice& operator=(const TunDevice& other) = delete;
+        
         ~TunDevice();
+        bool close();
     };
 }
