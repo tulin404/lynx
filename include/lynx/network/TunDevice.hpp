@@ -14,7 +14,9 @@ namespace lynx::network {
         TunDevice(const TunDevice& other) = delete;
         // Copy assignment delete (tun0 = tun1)
         TunDevice& operator=(const TunDevice& other) = delete;
-        
+        // Move constructor
+        TunDevice(TunDevice&& other) noexcept;
+
         ~TunDevice();
         bool close();
     };

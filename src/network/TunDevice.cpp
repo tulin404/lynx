@@ -10,7 +10,8 @@
 
 namespace lynx::network {
     TunDevice::TunDevice(std::string_view device_name)
-        : name(device_name) {
+        : name(device_name)
+    {
 
         fd = open("/dev/net/tun", O_RDWR);
         if (fd == -1) {
@@ -21,12 +22,19 @@ namespace lynx::network {
         }
     }
 
+    TunDevice::TunDevice(TunDevice&& other) noexcept
+        : name(std::move(other.name)),
+          fd(other.fd)
+    {
+        other.fd = -1;
+    }
+
     TunDevice::~TunDevice() {
         close();
     }
 
     bool TunDevice::close() {
-        // Initialized with default value, nothing to close 
+        // Initialized with default value, nothing to close
         if (fd == -1) {
             return true;
         }
