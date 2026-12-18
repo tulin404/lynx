@@ -17,6 +17,8 @@ namespace lynx::network {
         // Move constructor
         TunDevice(TunDevice&& other) noexcept;
 
+        std::string_view get_name();
+
         ~TunDevice();
         bool close();
     };
