@@ -12,7 +12,8 @@ namespace lynx::device {
         DeviceState state;
 
     public:
-        Device(std::string_view device_name);
+        // Implicit conversion disable
+        explicit Device(std::string_view device_name);
 
         void print_info() const;
 
