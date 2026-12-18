@@ -7,8 +7,6 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 set(APP_SOURCES
     src/main.cpp
-    src/device/Device.cpp
-    src/device/DeviceState.cpp
     src/network/TunDevice.cpp
 )
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
