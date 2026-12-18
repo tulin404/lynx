@@ -1,4 +1,5 @@
 #include <fcntl.h>
+#include <unistd.h>
 #include <string>
 #include <string_view>
 #include <cerrno>
@@ -13,8 +14,28 @@ namespace lynx::network {
 
         fd = open("/dev/net/tun", O_RDWR);
         if (fd == -1) {
-            throw 
+            throw std::runtime_error(
+                std::string("Failed to open TUN device: ") +
+                std::strerror(errno)
+            );
         }
     }
-    
+
+    TunDevice::~TunDevice() {
+        close();
+    }
+
+    bool TunDevice::close() {
+        // Initialized with default value, nothing to close 
+        if (fd == -1) {
+            return true;
+        }
+
+        if (::close(fd) == 0) {
+            fd = -1;
+            return true;
+        }
+
+        return false;
+    }
 }
